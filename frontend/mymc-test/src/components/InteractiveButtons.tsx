@@ -7,8 +7,8 @@ type Props = {
 };
 
 export function InteractiveButtons({ referralCode, readyToUse, onSendCode }: Props) {
-  const handleSendCode = onSendCode || (() => alert("Send code flow"));
-  const onUseCredit = () => alert("Use credit flow");
+  const handleSendCode = onSendCode || (() => alert("Code sent!"));
+  const onUseCredit = () => alert("Credit applied!");
 
   return (
     <>

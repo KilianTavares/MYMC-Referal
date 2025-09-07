@@ -6,23 +6,11 @@ import { StatCard } from "./StatCard";
 import { GET_REFERRAL_DATA, SEND_REFERRAL_CODE } from "../queries";
 
 export const ReferralDashboard: React.FC = () => {
-  const { loading, error, data } = useQuery(GET_REFERRAL_DATA, {
-    errorPolicy: "all",
-    onError: (error) => {
-      console.error("GraphQL Query Error:", error);
-      console.error("Network Error:", error.networkError);
-      console.error("GraphQL Errors:", error.graphQLErrors);
-    },
-  });
+  const { loading, error, data } = useQuery(GET_REFERRAL_DATA);
   const [sendCode] = useMutation(SEND_REFERRAL_CODE);
 
   if (loading) return <div className="flex justify-center p-8">Loading...</div>;
-  if (error)
-    return (
-      <div className="flex justify-center p-8 text-red-500">
-        Error: {error.message}
-      </div>
-    );
+  if (error) return <div className="flex justify-center p-8 text-red-500">Error loading data</div>;
 
   const s = data?.referralData;
   if (!s)
@@ -41,7 +29,7 @@ export const ReferralDashboard: React.FC = () => {
         alert(result.data.sendReferralCode.message);
       }
     } catch (err) {
-      alert("Failed to send referral code");
+      alert("Error sending code");
     }
   };
 
